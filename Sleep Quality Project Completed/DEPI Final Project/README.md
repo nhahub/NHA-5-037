@@ -35,7 +35,7 @@ README.md
 3. Click Refresh, then start from the **Home** page.
 
 ## Dashboard pages
-Home · Data Overview · Sleep Overview · Sleep Quality · Who Is Affected? · Daily Habits · Next-Day Impact · Who Sleeps Worse? · Key Takeaways · What-If & Data Quality
+Home · Data Overview · Sleep Overview · Sleep Quality · Who Is Affected? · Who Sleeps Worse? · Daily Habits · Next-Day Impact · Key Takeaways · What-If & Data Quality
 
 ## How to run the presentation
 Open `Presentation/Sleep_Health_Presentation.pptx` in PowerPoint and press F5 from slide 1. The video starts automatically; click it if it does not.
