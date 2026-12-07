@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep Health Dashboard · DEPI Project Infographic</title>
+<style>
+:root{
+  --blue:#1d3fa8; --purple:#6b3fd1; --cyan:#06b6d4; --orange:#f59e0b; --green:#10b981;
+  --ink:#14204a; --muted:#5a6080; --line:#dfe3f5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#eaedfa}
+body{font-family:"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+
+/* The slide is always 1920x1080 and is scaled to fit any window (script below) */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;
+  transform-origin:center center;transform:translate(-50%,-50%) scale(var(--s,1));
+  background:linear-gradient(135deg,#f6f7fd 0%,#eaedfa 55%,#f3effb 100%)}
+
+/* Header */
+.top{position:absolute;left:60px;right:60px;top:22px;height:88px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;width:520px}
+.logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;letter-spacing:.5px}
+.brand b{display:block;font-size:30px;letter-spacing:1px;color:var(--blue);line-height:1.1}
+.brand small{display:block;font-size:14px;color:var(--muted);line-height:1.35}
+.brand em{font-style:normal;color:var(--purple);font-weight:700}
+.title{text-align:center}
+h1{font-size:58px;font-weight:800;color:var(--ink);line-height:1.05}
+h1 span{color:var(--blue);background:linear-gradient(90deg,#1d3fa8,#6b3fd1,#06b6d4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tag{font-size:20px;color:var(--muted);margin-top:4px}
+.badge{width:520px;display:flex;justify-content:flex-end}
+.badge span{font-size:16px;color:#fff;background:var(--blue);border-radius:30px;padding:11px 22px;font-weight:600}
+
+/* Roadmap */
+.rail{position:absolute;left:60px;right:60px;top:158px;height:4px;border-radius:4px;background:linear-gradient(90deg,#1d3fa8,#6b3fd1,#06b6d4,#10b981,#f59e0b)}
+.road{position:absolute;left:60px;right:60px;top:180px;display:grid;grid-template-columns:repeat(6,1fr);gap:44px}
+.blk{position:relative;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:20px 20px 16px;height:392px;box-shadow:0 14px 34px rgba(29,63,168,.12)}
+.blk .n{position:absolute;top:-36px;left:20px;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px;border:4px solid #f1f2fb;background:var(--c)}
+.blk .arrow{position:absolute;right:-37px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--c);display:grid;place-items:center;z-index:2;box-shadow:0 4px 10px rgba(29,63,168,.18)}
+.blk .arrow svg{width:16px;height:16px;stroke:var(--c);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ic{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;margin-bottom:12px;background:var(--c)}
+.ic svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.blk h3{font-size:26px;margin-bottom:10px}
+.blk ul{list-style:none}
+.blk li{font-size:17.5px;line-height:1.28;margin-bottom:9px;padding-left:18px;position:relative;color:#2a3566}
+.blk li:before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.blk li b{color:var(--ink)}
+
+.pipe{display:flex;flex-direction:column;gap:2px}
+.pipe div{font-size:15.5px;font-weight:600;color:#fff;padding:8px 8px;border-radius:10px;text-align:center}
+.pipe i{font-style:normal;text-align:center;color:var(--purple);font-size:12px;line-height:.9}
+.note{margin-top:10px;font-size:14px;color:var(--muted);line-height:1.3}
+.badges{display:flex;flex-wrap:wrap;gap:9px}
+.badges span{font-size:17px;font-weight:700;padding:9px 14px;border-radius:12px;color:#fff}
+
+/* Row 2 : timeline + findings */
+.row2{position:absolute;left:60px;right:60px;top:600px;height:176px;display:grid;grid-template-columns:1040px 1fr;gap:24px}
+.panel{background:#fff;border-radius:22px;border:1px solid var(--line);padding:16px 24px;box-shadow:0 10px 26px rgba(29,63,168,.1)}
+.panel h4,.out h4,.future h4{font-size:16px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);margin-top:30px}
+.st{position:relative;text-align:center;padding-top:36px;font-size:19px;white-space:nowrap;font-weight:700}
+.st small{display:block;font-weight:500;color:var(--muted);font-size:15.5px;margin-top:3px}
+.st:before{content:"";position:absolute;top:10px;left:0;right:0;height:4px;background:var(--line)}
+.st:after{content:"";position:absolute;top:2px;left:calc(50% - 10px);width:20px;height:20px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.st:first-child:before{left:50%}.st:last-child:before{right:50%}
+.find{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fd{border-radius:14px;padding:8px 12px;background:linear-gradient(135deg,#f1f3fd,#f7f2fd);border:1px solid var(--line)}
+.fd b{display:block;font-size:26px;line-height:1.1;color:var(--blue)}
+.fd span{display:block;font-size:13.5px;color:#2a3566;line-height:1.2;margin-top:2px}
+
+/* Outcomes */
+.out{position:absolute;left:60px;right:60px;top:810px}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.chip{background:linear-gradient(135deg,#1d3fa8,#6b3fd1);color:#fff;border-radius:18px;padding:0 18px;font-size:20px;font-weight:700;display:flex;align-items:center;gap:12px;height:82px;box-shadow:0 10px 22px rgba(29,63,168,.25)}
+.chip svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip small{display:block;font-weight:500;font-size:14px;opacity:.88}
+
+/* Future */
+.future{position:absolute;left:60px;right:60px;top:956px;height:64px;display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px;box-shadow:0 8px 20px rgba(29,63,168,.08)}
+.future h4{margin:0;white-space:nowrap;color:var(--orange)}
+.fi{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:600;color:#2a3566;padding:9px 14px;border-radius:12px;background:#fff7e6;border:1px solid #fde2b0;white-space:nowrap}
+.fi svg{width:20px;height:20px;stroke:var(--orange);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.foot{position:absolute;bottom:14px;left:60px;right:60px;display:flex;justify-content:space-between;font-size:13.5px;color:#6a7090}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible}
+  #stage{position:static;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- Header: DEPI branding (~8% of slide height) -->
+  <div class="top">
+    <div class="brand">
+      <div class="logo">DEPI</div>
+      <div><b>DEPI</b><small>Digital Egypt Pioneers Initiative<br>Track: <em>Data Analytics (Power BI)</em></small></div>
+    </div>
+    <div class="title">
+      <h1><span>Sleep Health</span> Dashboard</h1>
+      <div class="tag">How we sleep, and what it does to our day</div>
+    </div>
+    <div class="badge"><span>50,000 users · 10 pages</span></div>
+  </div>
+
+  <div class="rail"></div>
+
+  <!-- Roadmap -->
+  <div class="road">
+
+    <div class="blk" style="--c:#1d3fa8">
+      <div class="n">1</div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></div>
+      <h3>Overview</h3>
+      <ul>
+        <li>Interactive <b>Power BI</b> sleep-health dashboard</li>
+        <li><b>50,000</b> unique users</li>
+        <li>Habits &rarr; sleep &rarr; next-day fatigue</li>
+      </ul>
+    </div>
+
+    <div class="blk" style="--c:#f59e0b">
+      <div class="n">2</div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg></div>
+      <h3>Problem</h3>
+      <ul>
+        <li>Only <b>31.5%</b> sleep a healthy 7&ndash;9 h</li>
+        <li><b>40.8%</b> are short sleepers (&lt;6 h)</li>
+        <li>Hard to see which habits matter most</li>
+      </ul>
+    </div>
+
+    <div class="blk" style="--c:#6b3fd1">
+      <div class="n">3</div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></div>
+      <h3>Solution</h3>
+      <ul>
+        <li>Clean <b>51,500</b> raw rows into 50,000 users</li>
+        <li>Single-table model, <b>150+</b> DAX measures</li>
+        <li>10-page interactive report</li>
+      </ul>
+    </div>
+
+    <div class="blk" style="--c:#06b6d4">
+      <div class="n">4</div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></div>
+      <h3>Core Features</h3>
+      <ul>
+        <li>Home page &amp; navigation</li>
+        <li>Slicers &amp; adjustable thresholds</li>
+        <li>Risk score &amp; correlations</li>
+        <li>What-if simulations</li>
+      </ul>
+    </div>
+
+    <div class="blk" style="--c:#10b981">
+      <div class="n">5</div>
+      <div class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+      <div class="ic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+      <h3>Architecture</h3>
+      <div class="pipe">
+        <div style="background:#1d3fa8">CSV data</div><i>&#9660;</i>
+        <div style="background:#6b3fd1">Power Query cleaning</div><i>&#9660;</i>
+        <div style="background:#06b6d4">Data model + DAX</div><i>&#9660;</i>
+        <div style="background:#10b981">Power BI report</div>
+      </div>
+      <div class="note">File-based: open the .pbix in Power BI Desktop</div>
+    </div>
+
+    <div class="blk" style="--c:#f59e0b">
+      <div class="n" style="background:#14204a">6</div>
+      <div class="ic" style="background:#14204a"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+      <h3>Tech Stack</h3>
+      <div class="badges">
+        <span style="background:#f59e0b">Power BI</span>
+        <span style="background:#1d3fa8">Power Query</span>
+        <span style="background:#6b3fd1">DAX</span>
+        <span style="background:#06b6d4">CSV</span>
+        <span style="background:#14204a">GitHub</span>
+        <span style="background:#10b981">Python</span>
+      </div>
+      <div class="note">Python: independent result checks</div>
+    </div>
+  </div>
+
+  <!-- Timeline + key findings -->
+  <div class="row2">
+    <div class="panel">
+      <h4>Development timeline &middot; DEPI weeks 5&ndash;21</h4>
+      <div class="steps">
+        <div class="st" style="--c:#f59e0b">Planning<small>Weeks 5&ndash;8</small></div>
+        <div class="st" style="--c:#6b3fd1">Requirements<small>Weeks 9&ndash;11</small></div>
+        <div class="st" style="--c:#1d3fa8">Analysis &amp; Design<small>Weeks 12&ndash;15</small></div>
+        <div class="st" style="--c:#06b6d4">Implementation<small>Weeks 15&ndash;19</small></div>
+        <div class="st" style="--c:#10b981">Testing<small>Weeks 19&ndash;21</small></div>
+        <div class="st" style="--c:#14204a">Release<small>Week 21</small></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h4>Key findings</h4>
+      <div class="find">
+        <div class="fd"><b>&minus;0.86</b><span>Sleep hours vs next-day fatigue</span></div>
+        <div class="fd"><b>5.04 h</b><span>Night Owls vs 7.39 h Morning Larks</span></div>
+        <div class="fd"><b>0.86</b><span>Phone time vs time to fall asleep</span></div>
+        <div class="fd"><b>46 min</b><span>To fall asleep after TikTok / Reels</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outcomes -->
+  <div class="out">
+    <h4>Project outcomes</h4>
+    <div class="chips">
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M7 15l4-5 3 3 5-7"/></svg><div>Dashboard<small>10 pages</small></div></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg><div>Data Model<small>150+ measures</small></div></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z M14 3v5h5"/></svg><div>Documentation<small>Proposal + report</small></div></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div>Presentation<small>13 slides</small></div></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg><div>Test Results<small>15 of 17 match, 2 accepted</small></div></div>
+      <div class="chip"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><div>GitHub Repo<small>Files &amp; README</small></div></div>
+    </div>
+  </div>
+
+  <!-- Future improvements (from documentation section 7.4) -->
+  <div class="future">
+    <h4>Future improvements</h4>
+    <div class="fi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Add date/time fields for trends</div>
+    <div class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Validate with wearable tracker data</div>
+    <div class="fi"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Predictive model for fatigue risk</div>
+    <div class="fi"><svg viewBox="0 0 24 24"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 6 18z"/></svg>Publish to Power BI Service</div>
+  </div>
+
+  <div class="foot">
+    <span>DEPI Final Project &middot; Team: Abd Elrahman Ahmed (Leader), Toqa Samy, Habiba Hossam, Tarek Mohamed, Jana Walid, Youssef Mohamed</span>
+    <span>Associations in the data, not proof of cause and effect</span>
+  </div>
+</div>
+
+<script>
+  // Scale the 1920x1080 slide to fit any window so nothing is cropped.
+  (function(){
+    var s=document.getElementById('stage');
+    function fit(){
+      var k=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+      s.style.setProperty('--s', k);
+    }
+    window.addEventListener('resize',fit); fit();
+  })();
+</script>
+</body>
+</html>
